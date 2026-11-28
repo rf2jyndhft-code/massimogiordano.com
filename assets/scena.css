@@ -40,8 +40,14 @@ a{color:inherit;text-decoration:none}
 /* --- apertura a schermo pieno --------------------------------------- */
 .palco{position:relative;height:100svh;min-height:600px;display:grid;align-items:center;overflow:hidden}
 .palco video,.palco .sfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:var(--velo);transform:scale(1.06);animation:respiro 26s ease-in-out infinite alternate}
-@keyframes respiro{to{transform:scale(1.16)}}
+  opacity:var(--velo);transform:scale(1.06)}
+/* NIENTE animazione sul video di apertura. C'era un «respiro» che lo
+   ingrandiva in continuazione, 26 secondi avanti e indietro: ingrandire un
+   filmato a schermo intero fotogramma per fotogramma toglie al browser la
+   scheda grafica, e il video va a scatti. Massimo l'ha visto il 28 novembre
+   2026 confrontando due copie del sito, una con e una senza: «non scatta,
+   molto meglio». Lo scale fisso invece non costa niente: serve solo a
+   nascondere i bordi. */
 /* Il velo sopra il video serve solo a far leggere il nome: dev'essere
    NEUTRO. Era fatto col colore del fondo, e da quando il fondo e'
    caldo tingeva il filmato di marrone. (Massimo, 20 novembre 2026) */
