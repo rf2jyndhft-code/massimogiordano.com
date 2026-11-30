@@ -12,6 +12,15 @@ Allow: /
 # del 26 novembre 2026. Deve poterla leggere e trovarci dentro l'ordine di
 # non indicizzarla, che sta in vercel.json come intestazione X-Robots-Tag.
 
+# /api/ non e' fatto di pagine: e' lo sportello che riceve i moduli del
+# sito. Google l'ha trovato leggendo il modulo, ha provato ad aprirlo come
+# una pagina e si e' preso un 405 — che poi ha segnalato come «bloccata a
+# causa di un altro errore 4xx». Qui non c'e' niente da indicizzare, quindi
+# si chiede di non bussare proprio. Diverso dalla cartella stampa, dove la
+# pagina esiste e deve poter leggere il «non indicizzare».
+# (29 novembre 2026, trovato in Search Console: /api/modulo.)
+Disallow: /api/
+
 Sitemap: https://www.massimogiordano.com/sitemap.xml
 
 # Le prove vivono sul Mac e sul ramo di lavoro, non qui.
