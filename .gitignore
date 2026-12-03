@@ -21,3 +21,7 @@ ISTRUZIONI-INSTAGRAM.md
 
 # La prova del repertorio: vive solo sul Mac
 .prova/
+
+# chiavi di accesso Meta — non devono mai uscire
+.meta-token
+.meta-token.*
