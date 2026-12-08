@@ -588,6 +588,65 @@
     for (var i = 0; i < T.length; i++) chips.appendChild(perIndice[i]);
   })();
 
+  /* ------------------------------------------------ la ricerca
+     Con ottantanove teatri l'elenco dei bottoni e' un muro: si trova
+     prima girando il globo che leggendo. Il campo filtra i bottoni
+     mentre si scrive - sul nome del teatro, sulla citta' e sui ruoli
+     cantati li' - e l'invio porta dritto al primo che resta. */
+  var cerca = document.getElementById('cerca'),
+      cercaBox = document.getElementById('cercaBox'),
+      pulisci = document.getElementById('pulisci'),
+      conta = document.getElementById('conta');
+
+  function senzaAccenti(x) {
+    /* "Zurigo" e "Zürich", "Citta'" e "Città": chi cerca non mette gli accenti. */
+    return (x || '').toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[’']/g, ' ');
+  }
+
+  var AGO = T.map(function (t) {
+    var r = (t.r || []).map(function (x) { return (x.r || '') + ' ' + (x.o || ''); }).join(' ');
+    return senzaAccenti(t.n + ' ' + t.c + ' ' + r);
+  });
+
+  function filtra() {
+    if (!cerca) return;
+    var q = senzaAccenti(cerca.value).trim();
+    var parole = q ? q.split(/\s+/) : [];
+    cercaBox.classList.toggle('pieno', !!q);
+    var visti = 0, primo = -1;
+    for (var i = 0; i < T.length; i++) {
+      var b = chips.children[i];
+      if (!b) continue;
+      var ok = parole.every(function (w) { return AGO[i].indexOf(w) >= 0; });
+      b.hidden = !ok;
+      if (ok) { visti++; if (primo < 0) primo = i; }
+    }
+    if (!q) conta.textContent = '';
+    else if (visti === 0) conta.textContent = IT ? 'Nessun teatro con queste parole.'
+                                                : 'No theatre matches those words.';
+    else if (visti === 1) conta.textContent = IT ? 'Un teatro.' : 'One theatre.';
+    else conta.textContent = visti + (IT ? ' teatri.' : ' theatres.');
+    return primo;
+  }
+
+  if (cerca) {
+    cerca.addEventListener('input', filtra);
+    cerca.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var primo = filtra();
+        if (primo >= 0) { vai(primo, true); cerca.blur(); }
+      } else if (e.key === 'Escape') {
+        cerca.value = ''; filtra(); cerca.blur();
+      }
+    });
+    pulisci.addEventListener('click', function () {
+      cerca.value = ''; filtra(); cerca.focus();
+    });
+  }
+
   document.getElementById('piu').addEventListener('click', function () { ingrandisci(1.45); });
   document.getElementById('meno').addEventListener('click', function () { ingrandisci(1 / 1.45); });
 

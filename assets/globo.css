@@ -63,6 +63,24 @@ canvas.presa{cursor:grabbing}
 
 .globo-elenco{border-top:1px solid var(--filo);padding:22px 0 80px}
 .globo-elenco .eti{margin-bottom:14px}
+.globo-cerca{position:relative;margin:0 0 14px;max-width:26rem}
+.globo-cerca input{width:100%;font:400 13px/1 var(--sans);color:var(--testo);
+  background:transparent;border:1px solid var(--filo);padding:10px 34px 10px 12px;
+  transition:border-color .2s}
+.globo-cerca input::placeholder{color:var(--testo4)}
+/* Chrome mette una sua × dentro gli input type=search: con la nostra
+   diventavano due. Si toglie la sua, non la nostra, perche' la nostra
+   e' l'unica che sta anche su Safari. */
+.globo-cerca input::-webkit-search-cancel-button,
+.globo-cerca input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.globo-cerca input:focus{outline:none;border-color:var(--oro)}
+.globo-cerca .pulisci{position:absolute;right:1px;top:1px;bottom:1px;width:32px;
+  background:none;border:0;color:var(--testo4);font-size:17px;line-height:1;
+  cursor:pointer;display:none}
+.globo-cerca.pieno .pulisci{display:block}
+.globo-cerca .pulisci:hover{color:var(--oro)}
+.globo-conta{font:400 12px/1 var(--sans);color:var(--testo4);margin:0 0 10px;min-height:12px}
+.globo-chip[hidden]{display:none}
 .globo-chips{display:flex;flex-wrap:wrap;gap:7px}
 .globo-chip{font:400 12px/1 var(--sans);color:var(--testo2);background:transparent;
   border:1px solid var(--filo);padding:7px 11px;cursor:pointer;transition:.18s}
