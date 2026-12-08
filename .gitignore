@@ -25,3 +25,8 @@ ISTRUZIONI-INSTAGRAM.md
 # chiavi di accesso Meta — non devono mai uscire
 .meta-token
 .meta-token.*
+
+# archivio di lavoro: foto d'agenzia e dei teatri, con filigrana e copyright altrui.
+# NON vanno online.
+archivio-teatri/
+*.bak
