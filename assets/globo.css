@@ -49,8 +49,16 @@ canvas.presa{cursor:grabbing}
   text-transform:uppercase;cursor:pointer;padding:0 0 0 4px;text-decoration:underline}
 .vuoto .tutte{background:none;border:0;color:var(--oro);font:inherit;cursor:pointer;
   padding:0;text-decoration:underline;font-style:normal}
-.globo-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.globo-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;margin-top:4px}
+.globo-fotos figure{margin:0;display:flex;flex-direction:column;gap:5px}
 .globo-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;opacity:.92}
+.globo-fotos figcaption{font-size:10.5px;line-height:1.35;color:var(--testo4);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Sul telefono tre colonne rendono la didascalia illeggibile: due. */
+@media(max-width:620px){
+  .globo-fotos{grid-template-columns:repeat(2,1fr);gap:12px 6px}
+  .globo-fotos figcaption{font-size:11.5px;-webkit-line-clamp:4}
+}
 .vuoto{color:var(--testo4);font-size:13px;font-style:italic;margin:6px 0 0}
 /* il tasto che apre tutte le fotografie */
 .globo-ancora{margin:10px 0 0}

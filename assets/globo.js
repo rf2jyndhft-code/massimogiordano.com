@@ -280,9 +280,12 @@
     var quante = tutteAperte ? scelte.length : Math.min(ANTEPRIMA, scelte.length);
     h += '<div class="globo-fotos">';
     for (var k = 0; k < quante; k++)
-      h += '<img src="' + scelte[k].src + '" alt="' + scelte[k].alt.replace(/"/g, '') + '"' +
+      h += '<figure>' +
+           '<img src="' + scelte[k].src + '" alt="' + scelte[k].alt.replace(/"/g, '') + '"' +
            (scelte[k].pv === 'SOLO CARTELLA' ? ' class="daConfermare" title="' + P.daConfermare.charAt(0).toUpperCase() + P.daConfermare.slice(1) + '"' : '') +
-           ' loading="lazy">';
+           ' loading="lazy">' +
+           '<figcaption>' + senzaCitta(scelte[k].alt) + '</figcaption>' +
+           '</figure>';
     h += '</div>';
     if (apribile) h += '<p class="globo-ancora"><button type="button" class="ancora">' +
       (tutteAperte ? P.chiudiTutte
@@ -597,6 +600,16 @@
       cercaBox = document.getElementById('cercaBox'),
       pulisci = document.getElementById('pulisci'),
       conta = document.getElementById('conta');
+
+  /* Didascalia sotto ogni provino (Massimo, 9 dicembre 2026: «metti
+     didascalia a tutte le fotografie»). L'alt finisce sempre con
+     «. Citta'»: sotto la foto quella citta' e' gia' nel titolo della
+     scheda, quindi si toglie. */
+  function senzaCitta(s) {
+    var x = (s || '').replace(/\.\s*[^.]*$/, '');
+    return (x || s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
 
   function senzaAccenti(x) {
     /* "Zurigo" e "Zürich", "Citta'" e "Città": chi cerca non mette gli accenti. */
