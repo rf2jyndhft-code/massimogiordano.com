@@ -1,0 +1,1289 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* ══════════════════════════════════════════════════════════════════
+   LA SCENA — il vestito del sito.
+   Fondo "notte": il buio di una sala prima che si alzi il sipario, con
+   un filo di caldo dentro. Era quasi al nero assoluto, e sul nero le
+   aste sottili del Bodoni si assottigliano ancora: sul telefono al sole
+   sparivano. Alzato il fondo di un gradino, il testo si regge e l'oro
+   si stacca invece di confondersi.   (Massimo, 19 novembre 2026)
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --sfondo:#1e1a15; --sfondo2:#27221b; --bordo:#443a2f; --filo:#352e25;
+  --testo:#f1eee8; --testo2:#c6bdae; --testo3:#b3a897; --testo4:#8f8576;   /* 4,77 contro il fondo: AA. Era #8a8071, 4,45 */
+  --oro:#c3994f; --su-oro:#1a1711;
+  --velo:1;                      /* il video in apertura si vede intero */
+  --grigia:.30;                   /* quanto sono scolorite le fotografie */
+  --display:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --sans:"Archivo",system-ui,-apple-system,sans-serif;
+  /* ⚠️ DUE CARATTERI, NON TRE. Il foglio di base definiva --serif come
+     'Iowan Old Style', che non e' caricato dal sito: e' un font di
+     sistema, quindi il testo si vedeva Iowan su Mac e iPhone, Palatino
+     su Windows, Georgia altrove. Qui --serif diventa lo stesso Bodoni
+     Moda del titolo: e' una variabile a misura ottica, disegnata anche
+     per il testo piccolo. Cosi' il sito e' uguale su ogni schermo.
+     (Massimo, 19 novembre 2026: «senza avere cose diverse») */
+  --serif:"Bodoni Moda",Georgia,"Times New Roman",serif;
+}
+body{margin:0;background:var(--sfondo);color:var(--testo);font-family:var(--sans);font-weight:300;
+  overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.in{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+.occhio{font:400 10.5px/1 var(--sans);letter-spacing:.44em;text-transform:uppercase;color:var(--oro);margin:0}
+
+/* --- l'ingresso: il sipario si alza una volta sola ------------------- */
+/* Il sipario e' stato tolto il 19 novembre 2026: Massimo lo voleva via.
+   Il video parte da solo, e se iPhone lo blocca riparte al primo tocco. */
+
+
+/* --- apertura a schermo pieno --------------------------------------- */
+.palco{position:relative;height:100svh;min-height:600px;display:grid;align-items:center;overflow:hidden}
+.palco video,.palco .sfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:var(--velo);transform:scale(1.06)}
+/* NIENTE animazione sul video di apertura. C'era un «respiro» che lo
+   ingrandiva in continuazione, 26 secondi avanti e indietro: ingrandire un
+   filmato a schermo intero fotogramma per fotogramma toglie al browser la
+   scheda grafica, e il video va a scatti. Massimo l'ha visto il 28 novembre
+   2026 confrontando due copie del sito, una con e una senza: «non scatta,
+   molto meglio». Lo scale fisso invece non costa niente: serve solo a
+   nascondere i bordi. */
+/* Il velo sopra il video serve solo a far leggere il nome: dev'essere
+   NEUTRO. Era fatto col colore del fondo, e da quando il fondo e'
+   caldo tingeva il filmato di marrone. (Massimo, 20 novembre 2026) */
+.palco::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,
+    rgba(8,8,9,.26) 0%, rgba(8,8,9,.18) 42%, rgba(8,8,9,.42) 100%)}
+.palco .dentro{position:relative;z-index:2;width:100%;text-align:center;
+  padding:clamp(92px,12.5vh,146px) 0 clamp(96px,13vh,150px)}
+
+.nome{margin:0;font-family:var(--display);font-weight:400;line-height:.86;letter-spacing:-.02em;
+  font-size:clamp(48px,min(12vw,19.5vh),168px)}
+.nome .riga{display:block;overflow:hidden}
+.nome .riga span{display:inline-block;transform:translateY(105%);
+  animation:sale 1.15s cubic-bezier(.19,1,.22,1) forwards}
+.nome .riga:nth-child(2) span{animation-delay:.14s;font-style:italic}
+@keyframes sale{to{transform:translateY(0)}}
+
+.sotto-nome{margin:clamp(18px,2.6vh,30px) auto 0;max-width:30ch;
+  font:300 clamp(14px,1.5vw,17px)/1.8 var(--sans);color:var(--testo2);
+  }
+.occhio-apre{
+  margin:0 0 clamp(26px,4vh,40px)}
+@keyframes appare{to{opacity:1}}
+
+/* --- il pulsante che fa cantare la pagina --------------------------- */
+.ascolta{margin:clamp(24px,3.4vh,42px) auto 0;
+  display:inline-flex;align-items:center;gap:16px;cursor:pointer;background:none;border:0;color:inherit;
+  padding:0;font-family:inherit}
+.ascolta .cerchio{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--oro) 50%, transparent);transition:border-color .4s,transform .4s}
+.ascolta:hover .cerchio{border-color:var(--oro);transform:scale(1.06)}
+.ascolta .cerchio::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--oro) 35%, transparent);animation:onda 2.6s ease-out infinite}
+@keyframes onda{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.ascolta .tri{width:0;height:0;margin-left:4px;border-left:11px solid var(--oro);
+  border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ascolta.suona .tri{width:11px;height:13px;margin:0;border:0;background:
+  linear-gradient(to right,var(--oro) 0 4px,transparent 4px 7px,var(--oro) 7px 11px)}
+.ascolta .dice{text-align:left}
+.ascolta .dice b{display:block;font:500 13.5px/1.35 var(--sans);letter-spacing:.02em}
+.ascolta .dice span{display:block;font:300 12px/1.4 var(--sans);color:var(--testo3);font-style:italic;
+  font-family:var(--display)}
+
+/* la forma d'onda vera, disegnata dal suono che sta uscendo */
+/* La forma d'onda torna dov'era: larga, sotto il pulsante, al centro.
+   Per farcela stare nella schermata senza spingerla fuori, è il nome a
+   cedere qualche pixel — resta comunque grande quanto mezza pagina. */
+.voce-riga{display:block}
+#onda{display:block;width:min(560px,86vw);height:clamp(54px,7.4vh,78px);
+  margin:clamp(16px,2.2vh,26px) auto 0;opacity:.42;transition:opacity .7s}
+#onda.viva{opacity:1}
+
+/* "Scorri" non è una decorazione: è l'unica cosa che dice a chi arriva che
+   sotto c'è dell'altro. Prima era un grigio quasi invisibile. */
+/* 'giu' e' la scritta Scorri in fondo all'apertura. ATTENZIONE: barra.js
+   usa lo stesso nome per la barra sottile quando scende, quindi queste
+   regole vanno legate al <p>, altrimenti la barra prende 'bottom' e si
+   allunga per tutta l'apertura portandosi dietro la sfocatura. */
+p.giu{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
+  font:400 10px/1 var(--sans);letter-spacing:.34em;
+  text-transform:uppercase;color:var(--testo4)}
+p.giu i{display:block;width:1px;height:38px;margin:12px auto 0;
+  background:linear-gradient(var(--oro),transparent);
+  animation:scende 2.2s ease-in-out infinite}
+@keyframes scende{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* --- quello che entra scorrendo ------------------------------------- */
+html.moto .entra{opacity:0;transform:translateY(16px);
+  transition:opacity 1.5s cubic-bezier(.22,.61,.36,1),
+             transform 1.6s cubic-bezier(.22,.61,.36,1)}
+html.moto .entra.dentro{opacity:1;transform:none}
+
+/* --- la riga dei teatri che scorre da sola -------------------------- */
+.nastro{border-block:1px solid var(--filo);padding:20px 0;overflow:hidden;white-space:nowrap;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.nastro div{display:inline-block;animation:scorre 46s linear infinite}
+.nastro span{font:400 clamp(13px,1.5vw,17px)/1 var(--display);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--testo4);margin:0 clamp(18px,3vw,42px)}
+.nastro span.oro{color:var(--oro)}
+@keyframes scorre{to{transform:translateX(-50%)}}
+
+/* --- i numeri che salgono ------------------------------------------- */
+.conti{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,4vw,48px);
+  /* stesso respiro sopra e sotto: i numeri devono stare in mezzo fra la
+     riga dei teatri e il filo della biografia, non appoggiati in alto */
+  padding:clamp(40px,5vw,64px) 0}
+@media(min-width:860px){.conti{grid-template-columns:repeat(4,1fr)}}
+.conti div{text-align:center}
+.conti .k{font:400 clamp(40px,6vw,76px)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--testo)}
+.conti .v{margin-top:12px;font:300 12.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.conti .v{color:var(--testo3)}
+
+/* --- chi è ----------------------------------------------------------- */
+.chi{display:grid;grid-template-columns:1fr;gap:clamp(30px,5vw,80px);align-items:center;
+  padding:clamp(50px,8vw,120px) 0}
+/* Senza la fotografia accanto la colonna resta una sola: sopra c'e' gia'
+   il video dell'apertura, e Massimo non voleva un ritratto subito sotto.
+   Il testo si allarga su due colonne di lettura invece di stare stretto
+   in meta' pagina. */
+@media(min-width:960px){
+  .chi{grid-template-columns:1.15fr .85fr;justify-items:stretch}
+  .chi:not(:has(figure)){grid-template-columns:1fr;max-width:none}
+  .chi:not(:has(figure)) p{max-width:72ch}
+}
+.chi h2{margin:18px 0 26px;font:400 clamp(30px,4.6vw,58px)/1.06 var(--display)}
+.chi p{margin:0 0 1.3em;font-size:16.5px;line-height:1.86;color:var(--testo2);max-width:50ch}
+.chi figure{margin:0;position:relative;overflow:hidden}
+.chi figure img{width:100%;max-width:440px;aspect-ratio:2/3;object-fit:cover;object-position:50% 22%;
+  transition:transform 1.4s cubic-bezier(.19,1,.22,1)}
+.chi figure:hover img{transform:scale(1.045)}
+
+/* --- la striscia di fotografie che si trascina ---------------------- */
+.treno{display:flex;gap:14px;overflow-x:auto;padding:0 clamp(20px,5vw,72px) 8px;
+  scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none}
+.treno::-webkit-scrollbar{display:none}
+.treno.tira{cursor:grabbing}
+.treno figure{margin:0;flex:0 0 auto;scroll-snap-align:center;position:relative}
+.treno img{width:clamp(210px,26vw,330px);height:clamp(280px,34vw,440px);object-fit:cover;
+  filter:grayscale(var(--grigia)) contrast(1.04);transition:filter .7s}
+.treno figure:hover img{filter:none}
+.treno figcaption{margin-top:12px;font:400 10.5px/1.5 var(--sans);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--testo4)}
+
+/* --- le date -------------------------------------------------------- */
+.date .riga{display:grid;grid-template-columns:1fr;gap:6px;padding:clamp(22px,2.6vw,32px) 0;
+  border-bottom:1px solid var(--filo);transition:background .4s,padding-left .4s}
+@media(min-width:800px){.date .riga{grid-template-columns:150px 1fr auto;gap:30px;align-items:center}}
+.date .riga:hover{background:var(--sfondo2);padding-left:14px}
+.date .quando{font:400 15px/1.4 var(--display);color:var(--oro);font-variant-numeric:tabular-nums}
+.date .cosa b{display:block;font:400 clamp(19px,2.2vw,25px)/1.25 var(--display);color:var(--testo);font-weight:400}
+.date .cosa span{display:block;margin-top:5px;font-size:14px;color:var(--testo3)}
+.date .bot{justify-self:start}
+@media(min-width:800px){.date .bot{justify-self:end}}
+.bot a{display:inline-block;padding:11px 22px;border:1px solid var(--bordo);border-radius:999px;
+  font:500 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:.35s}
+.bot a:hover{background:var(--oro);border-color:var(--oro);color:var(--su-oro)}
+
+/* --- l'iscrizione, a tutta pagina ----------------------------------- */
+.iscriviti{position:relative;padding:clamp(70px,11vw,150px) 0;text-align:center;overflow:hidden;
+  border-top:1px solid var(--filo)}
+.iscriviti h2{margin:20px 0 14px;font:400 clamp(28px,4.6vw,56px)/1.08 var(--display)}
+.iscriviti p{margin:0 auto 34px;max-width:46ch;font-size:16px;line-height:1.8;color:var(--testo3)}
+.modulo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:540px;margin:0 auto}
+.modulo input{flex:1 1 260px;background:transparent;border:0;border-bottom:1px solid var(--bordo);
+  padding:14px 4px;color:var(--testo);font:300 16px/1 var(--sans)}
+.modulo input:focus{outline:0;border-color:var(--oro)}
+.modulo button{padding:14px 28px;border:0;border-radius:999px;background:var(--testo);color:var(--sfondo);
+  font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.35s}
+.modulo button:hover{background:var(--oro)}
+.esito{margin:20px auto 0;max-width:46ch;font:300 14.5px/1.7 var(--sans);color:var(--oro)}
+/* Il consenso dell'iscrizione: nei Contatti c'era, in home no, e il
+   modulo era lo stesso. Un audit esterno l'ha notato il 24 novembre
+   2026, ed e' l'unico punto GDPR che era davvero scoperto. */
+.iscriviti .consenso-riga{display:flex;gap:10px;align-items:flex-start;
+  max-width:540px;margin:16px auto 0;text-align:left;
+  font:300 13.5px/1.55 var(--sans);color:var(--testo3)}
+.iscriviti .consenso-riga input[type="checkbox"]{width:19px;height:19px;margin:1px 0 0;
+  flex:none;accent-color:var(--oro);cursor:pointer}
+.iscriviti .consenso-riga label{cursor:pointer}
+.iscriviti .nota{max-width:540px;margin:12px auto 0;text-align:left;
+  font:300 12.5px/1.6 var(--sans);color:var(--testo4)}
+.iscriviti .nota a{color:var(--testo3);border-bottom:1px solid var(--bordo)}
+.iscriviti .nota a:hover{color:var(--oro)}
+
+footer{border-top:1px solid var(--filo);padding:clamp(40px,5vw,70px) 0 120px}
+footer .riga{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-end}
+footer .nome-p{font:400 clamp(24px,3vw,34px)/1 var(--display)}
+footer a.mail{display:inline-block;margin-top:14px;color:var(--oro);border-bottom:1px solid var(--bordo);
+  padding-bottom:3px;font-size:15px}
+footer nav a{display:block;font-size:14px;color:var(--testo3);line-height:2.1}
+footer nav a:hover{color:var(--testo)}
+
+
+/* --- Instagram: le ultime otto, che si accendono al passaggio -------- */
+.ig-vai{font:400 13px/1 var(--sans);letter-spacing:.1em;color:var(--oro);
+  border-bottom:1px solid color-mix(in srgb, var(--oro) 35%, transparent);padding-bottom:5px;transition:border-color .35s}
+.ig-vai:hover{border-color:var(--oro)}
+.ig-griglia{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+@media(min-width:680px){.ig-griglia{grid-template-columns:repeat(4,1fr)}}
+.ig-cella{position:relative;display:block;overflow:hidden;aspect-ratio:1;background:var(--sfondo2)}
+.ig-cella img{width:100%;height:100%;object-fit:cover;filter:grayscale(var(--grigia));
+  transition:transform .9s cubic-bezier(.19,1,.22,1),filter .6s}
+.ig-cella:hover img{transform:scale(1.06);filter:none}
+.ig-velo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  gap:7px;padding:16px;opacity:0;transition:opacity .45s;
+  background:linear-gradient(transparent 30%, color-mix(in srgb, var(--sfondo) 90%, transparent))}
+.ig-cella:hover .ig-velo,.ig-cella:focus-visible .ig-velo{opacity:1}
+.ig-data{font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--oro)}
+.ig-testo{font:300 12.5px/1.6 var(--sans);color:var(--testo2)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .nome .riga span{transform:none}
+  .sotto-nome,.occhio-apre,.ascolta,p.giu{opacity:1}
+  html.moto .entra{opacity:1;transform:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Quello che il sito aveva già e che resta: la barra in alto, il piede,
+   il banner del consenso. Qui prendono il vestito della scena, senza
+   cambiare una riga del loro HTML — così la redazione, il cambio di
+   lingua e il menu continuano a funzionare esattamente come prima.
+   ══════════════════════════════════════════════════════════════════ */
+body.scena{background:var(--sfondo);color:var(--testo);
+  font-family:var(--serif);font-weight:400}
+/* il bastone resta dove serve: etichette, menu, numeri, didascalie */
+body.scena .label,body.scena .occhio,body.scena .nomi,body.scena .topbar,
+body.scena .conti .v,body.scena figcaption,body.scena .btn,
+body.scena .menu-lingua,body.scena button,body.scena input,body.scena select,
+body.scena .date .quando,body.scena .ig-data,body.scena .ig-testo{font-family:var(--sans)}
+
+/* la barra galleggia sopra il video, senza fondo proprio */
+/* ⚠️ Solo la barra ALTA galleggia sopra il video. La copia sottile
+   (.topbar-fissa) deve restare incollata in alto: se questa regola la
+   prende, diventa 'absolute', si allunga a tutta l'apertura e stende
+   la sua sfocatura sopra il video. Era la 'tendina' del 19 nov 2026. */
+.scena .topbar:not(.topbar-fissa){position:absolute;top:0;left:0;right:0;z-index:20;
+  background:transparent;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.scena .topbar .wrap{padding-top:22px;padding-bottom:22px}
+.scena .topbar .brand{font:400 15px/1 var(--display);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--testo)}
+.scena .topbar .nav a,.scena .topbar .lang a,.scena .topbar .lang span{
+  font:400 11px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--testo2)}
+/* Le voci del menu si accendono.
+   Il foglio principale disegna il filetto con border-bottom: uso quello,
+   invece di aggiungerne un secondo che spariva sotto il bordo della barra. */
+body.scena .topbar .nav a{
+  border-bottom:1px solid transparent;padding:5px 0;
+  transition:color .28s ease,border-color .28s ease,text-shadow .28s ease}
+body.scena .topbar .nav a:hover,
+body.scena .topbar .nav a:focus-visible{
+  color:var(--oro);border-bottom-color:var(--oro);
+  text-shadow:0 0 18px color-mix(in srgb,var(--oro) 45%,transparent)}
+body.scena .topbar .nav a[aria-current]{
+  color:var(--oro);border-bottom-color:var(--oro)}
+body.scena .topbar .lang a,body.scena .topbar .brand{transition:color .28s ease}
+body.scena .topbar .lang a:hover{color:var(--oro)}
+body.scena .topbar .brand:hover{color:var(--oro)}
+.scena .topbar .lang [aria-current]{color:var(--oro)}
+/* quando si scorre, la barra si posa e prende il fondo */
+.scena .topbar.posata{position:fixed;background:color-mix(in srgb,var(--sfondo) 92%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--filo)}
+
+.scena footer{background:var(--sfondo);border-top:1px solid var(--filo);color:var(--testo2)}
+.scena footer .pie-nome{font:400 clamp(22px,2.8vw,30px)/1 var(--display);color:var(--testo)}
+.scena footer .pie-ruolo,.scena footer .pie-prof{color:var(--testo3)}
+.scena footer h3{font:400 10.5px/1 var(--sans);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--testo4)}
+.scena footer a{color:var(--testo2)}
+.scena footer a:hover{color:var(--testo)}
+.scena footer .pie-mail{color:var(--oro);border-bottom:1px solid var(--bordo)}
+.scena footer .pie-mail-eti{color:var(--testo4)}
+.scena footer .social a{color:var(--testo3)}
+.scena footer .social a:hover{color:var(--oro)}
+.scena footer .social svg{width:19px;height:19px;fill:currentColor}
+
+/* il banner del consenso, vestito come il resto */
+.scena .consenso,.scena .cookie-banner{background:var(--sfondo2);
+  border-top:1px solid var(--filo);color:var(--testo2)}
+.scena .consenso a{color:var(--oro)}
+.scena .consenso button,.scena .cookie-banner button{border-radius:999px}
+
+/* i titoli dentro il corpo della scena */
+.scena h2,.scena h3{font-family:var(--display);font-weight:400;color:var(--testo)}
+.scena .skip{background:var(--oro);color:var(--su-oro)}
+
+/* ── La barra in alto, nella scena ──────────────────────────────────
+   Sopra il video non deve esserci niente: la barra galleggia, senza
+   fondo e senza filetto. Quella compatta che scende scorrendo resta,
+   com'era prima, ma translucida sul fondo notte.
+   Specificità alta apposta: il foglio principale la dichiara con
+   .barra-viva .topbar, che altrimenti vince.                        */
+body.scena .topbar:not(.topbar-fissa){
+  position:absolute;top:0;left:0;right:0;z-index:20;
+  background:transparent;border-bottom:0;backdrop-filter:none;
+  -webkit-backdrop-filter:none}
+body.scena .topbar:not(.topbar-fissa) .nav{
+  border-top:1px solid color-mix(in srgb,var(--oro) 22%,transparent)}
+
+body.scena .topbar.topbar-fissa{
+  background:color-mix(in srgb,var(--sfondo) 72%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--filo)}
+
+/* il video comincia da sotto la barra, non le sta dietro a metà */
+body.scena .palco{padding-top:0}
+
+@media (max-width:900px){
+  /* Sul telefono: barra ridotta all'essenziale — il nome e tre righe.
+     Le voci stanno nel pannello grande, numerate come un programma di sala.
+     Otto voci schiacciate in due righe erano complete ma sembravano un
+     elenco della spesa; una riga sola tagliava l'ultima parola a metà. */
+  body.scena .topbar:not(.topbar-fissa){
+    position:absolute;background:transparent;border-bottom:0;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  body.scena .topbar:not(.topbar-fissa) .wrap{
+    display:flex;align-items:center;justify-content:flex-end;position:relative;
+    gap:12px;padding-top:14px;padding-bottom:14px;min-height:54px}
+  /* Il nome sta al centro esatto dello schermo anche sul telefono, come
+     sul Mac: messo nel flusso restava a sinistra, spinto dal gruppo di
+     destra. Qui e' fuori dal flusso e centrato sulla barra, e lingua e
+     menu gli restano a destra. (Massimo, 22 novembre 2026: «va centrato
+     esatto anche sul telefono») */
+  body.scena .topbar .brand{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-size:12.5px;letter-spacing:.2em;text-align:center;
+    white-space:nowrap;flex:0 0 auto;max-width:calc(100% - 150px)}
+  body.scena .topbar .nav{display:none!important}
+  body.scena .topbar .tb-destra{position:static;flex:0 0 auto;margin-right:4px}
+  body.scena .topbar .lang{font-size:11px}
+  body.scena .menu-bot{display:grid!important;margin-right:-6px}
+
+  /* ⚠️ niente sfocatura sulla barra: una zona sfocata diventa la gabbia di
+     tutto ciò che contiene, e il pannello restava chiuso lì dentro */
+  body.scena .topbar.topbar-fissa{
+    background:var(--sfondo);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+  /* il pannello: a tutto schermo, voci grandi */
+  body.scena .menu-pan{display:flex!important;position:fixed;inset:0;height:100dvh;
+    justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:clamp(84px,12vh,110px) clamp(24px,7vw,40px) clamp(28px,4.5vh,40px)}
+  body.scena .menu-pan[hidden]{display:none!important}
+  body.scena .menu-voci a{font-size:clamp(11px,2.9vw,12.5px)!important;letter-spacing:.2em!important;
+    padding:clamp(14px,2.3vh,20px) 0;gap:16px}
+  body.scena .menu-voci a::before{font-size:11px}
+  body.scena .menu-piede{margin-top:auto;padding-top:22px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LE PAGINE INTERNE
+   Il sito era già costruito su variabili: --paper era l'avorio del
+   fondo, --ink il blu quasi nero del testo. Qui si scambiano di posto.
+   Nessun HTML cambia, nessuna classe si tocca: cambia la tavolozza e
+   biografia, repertorio, fotografie, locandine, stampa e didattica
+   prendono lo stesso vestito della home.
+
+   Il carattere dei testi lunghi resta quello di prima — un serif da
+   lettura. Bodoni è bellissimo nei titoli e faticoso in un paragrafo
+   di quaranta righe: nel repertorio ce ne sono a centinaia.
+   ══════════════════════════════════════════════════════════════════ */
+body.scena{
+  --paper:#0e1014;        /* il fondo: non più avorio, la notte */
+  --paper-2:#14171c;
+  --ink:#eef1f4;          /* il testo: non più blu scuro, chiaro */
+  --ink-soft:#d8dde3;
+  --muted:#8b949e;        /* grigio leggibile sul fondo scuro */
+  --muted-dark:#8b949e;
+  --gold:#b9924a;
+  --gold-light:#d2a862;
+  --rule:rgba(238,241,244,.13);
+  --rule-dark:rgba(185,146,74,.26);
+}
+
+/* le sezioni che prima erano "scure dentro al chiaro" adesso sarebbero
+   invisibili: diventano un gradino appena più chiaro del fondo */
+body.scena .on-dark{background:var(--sfondo2);color:var(--testo)}
+body.scena .on-dark .label{color:var(--oro)}
+
+/* i titoli parlano la lingua della home */
+body.scena h1,body.scena h2,body.scena h3,
+body.scena .pie-nome,body.scena .brand{
+  font-family:var(--display);font-weight:400;letter-spacing:-.005em}
+
+/* le fotografie non devono galleggiare su un bianco che non c'è più */
+/* Le schede delle citazioni tengono il loro fondo chiaro: sono riquadri, e
+   devono sembrarlo. Le FOTOGRAFIE no. Una figure e' sempre piu' alta della
+   sua immagine di quanto serve alla didascalia, e quel fondo piu' chiaro
+   spuntava da sotto la foto come una fascia: ventisette pixel sul ritratto
+   che apre la biografia. Da fuori sembrava una scatola appiccicata sopra la
+   pagina invece di una fotografia appoggiata dentro. */
+body.scena .card{background:var(--sfondo2)}
+body.scena .shot,body.scena figure{background:transparent}
+body.scena .card{border:1px solid var(--filo)}
+body.scena .locandina img{background:var(--sfondo2)}
+
+/* le righe del repertorio: stesso trattamento della home */
+body.scena .rep li{border-bottom:1px solid var(--filo)}
+body.scena .rep .role{color:var(--testo)}
+body.scena .rep .work{color:var(--oro)}
+body.scena .rep .houses{color:var(--testo3)}
+body.scena .year{color:var(--oro)}
+
+/* i campi dei moduli, che erano scuri su chiaro */
+body.scena input,body.scena textarea,body.scena select{
+  background:var(--sfondo2);color:var(--testo);border-color:var(--bordo)}
+body.scena input:focus,body.scena textarea:focus{border-color:var(--oro);outline:0}
+body.scena ::placeholder{color:var(--testo4)}
+
+/* i pulsanti chiari su fondo scuro */
+body.scena .btn{background:var(--testo);color:var(--sfondo);border:0}
+body.scena .btn:hover{background:var(--oro);color:var(--su-oro)}
+
+:root{--serif-scena:var(--display)}
+
+/* ══════════════════════════════════════════════════════════════════
+   IL MENU DEL TELEFONO — rifatto, non ridipinto.
+   Prima era un elenco di voci piccole separate da filetti: lo stesso
+   menu di sempre con i colori rovesciati. Qui è un cartellone: le voci
+   grandi, numerate come i numeri di un programma di sala, e la pagina
+   in cui ti trovi dichiarata in corsivo d'oro.
+   ══════════════════════════════════════════════════════════════════ */
+body.scena .menu-bot{color:var(--testo);width:46px;height:46px}
+body.scena .menu-bot[aria-expanded="true"]{color:var(--oro);position:relative;z-index:70}
+
+/* Col pannello aperto il nome sparisce dietro: era l'unico punto di
+   riferimento in cima, e senza non si capisce piu' dove si e'.
+   Resta sopra, come il comando di chiusura. */
+html.menu-aperto body.scena .topbar .brand{position:relative;z-index:70;color:var(--testo)}
+html.menu-aperto body.scena .topbar{z-index:70}
+
+/* ⚠️ Il pannello resta CHIUSO finché non lo si apre.
+   La riga qui sotto diceva "display:flex" e vinceva su "[hidden]{display:none}"
+   del foglio principale: il pannello restava spalancato sopra tutta la pagina,
+   invisibile ma attivo, e si prendeva ogni clic. Il menu non si accendeva
+   perché il mouse non arrivava alle voci vere, e il pulsante della voce
+   mandava su Contatti perché sotto il dito c'era una voce nascosta. */
+body.scena .menu-pan[hidden]{display:none!important}
+body.scena .menu-pan{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  justify-content:center;gap:clamp(26px,5vh,44px);
+  background:var(--sfondo);
+  padding:clamp(80px,13vh,120px) clamp(26px,8vw,56px) clamp(30px,5vh,46px);
+  opacity:0;transition:opacity .4s ease}
+body.scena .menu-pan.viva{opacity:1}
+
+/* una luce di scena che scende dall'alto, come sul palco */
+body.scena .menu-pan::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(135% 62% at 50% -8%,
+    color-mix(in srgb,var(--oro) 16%,transparent),transparent 64%)}
+
+body.scena .menu-voci{display:flex;flex-direction:column;gap:0;
+  position:relative;z-index:2;counter-reset:voce}
+/* Le voci parlano la stessa lingua della barra in alto: bastone, maiuscolo,
+   spaziato. Il Bodoni grande le rendeva un titolo, non un comando. */
+body.scena .menu-voci a{
+  display:flex;align-items:center;gap:clamp(14px,4vw,22px);
+  font-family:var(--sans)!important;font-weight:400;font-style:normal;
+  font-size:clamp(11px,2.9vw,12.5px)!important;line-height:1.4;
+  letter-spacing:.2em!important;text-transform:uppercase!important;
+  color:var(--testo);text-decoration:none;
+  border:0!important;padding:clamp(11px,2vh,16px) 0;
+  opacity:0;transform:translateY(18px)}
+/* il numero del programma di sala */
+body.scena .menu-voci a::before{
+  counter-increment:voce;content:counter(voce,decimal-leading-zero);
+  font:500 9px/1 var(--sans);letter-spacing:.16em;color:var(--oro);
+  flex:0 0 auto;opacity:.8;transform:none;min-width:2.1em}
+
+body.scena .menu-pan.viva .menu-voci a{
+  animation:voce-su .58s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes voce-su{to{opacity:1;transform:none}}
+body.scena .menu-pan.viva .menu-voci a:nth-child(1){animation-delay:.05s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(2){animation-delay:.10s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(3){animation-delay:.15s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(4){animation-delay:.20s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(5){animation-delay:.25s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(6){animation-delay:.30s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(7){animation-delay:.35s}
+body.scena .menu-pan.viva .menu-voci a:nth-child(8){animation-delay:.40s}
+
+/* dove sei adesso */
+body.scena .menu-voci a[aria-current]{color:var(--testo);font-style:normal}
+body.scena .menu-voci a:active{color:var(--oro)}
+
+body.scena .menu-piede{position:relative;z-index:2;flex-direction:row!important;
+  align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--filo)!important;padding-top:clamp(16px,2.6vh,24px);
+  opacity:0;transition:opacity .5s ease .4s}
+body.scena .menu-pan.viva .menu-piede{opacity:1}
+body.scena .menu-lingua{color:var(--oro)!important;font-size:12px;letter-spacing:.18em;
+  border:1px solid color-mix(in srgb,var(--oro) 40%,transparent)!important;
+  border-radius:999px;padding:9px 16px;align-self:auto!important}
+body.scena .menu-social{margin:0}
+body.scena .menu-social a{width:40px;height:40px;color:var(--testo3)}
+body.scena .menu-social a svg{width:20px;height:20px}
+
+html.menu-aperto,html.menu-aperto body{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  body.scena .menu-voci a{opacity:1;transform:none;animation:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   IL TELEFONO — dove il sito viene guardato davvero.
+   Le misure di sopra sono pensate su uno schermo largo: sul telefono
+   la stessa formula faceva diventare il nome un francobollo. Qui tutto
+   l'ingresso è ripensato per lo schermo stretto, non rimpicciolito.
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width:760px){
+  body.scena .palco .dentro{padding:clamp(100px,14vh,130px) 0 clamp(40px,7vh,70px)}
+
+  /* il nome prende la pagina: è la prima cosa e deve pesare */
+  body.scena .nome{font-size:clamp(56px,17.5vw,104px);line-height:.92;letter-spacing:-.025em}
+  body.scena .occhio-apre{margin:clamp(14px,3vh,28px) 0 clamp(16px,2.6vh,24px);
+    font-size:10px;letter-spacing:.38em}
+  body.scena .sotto-nome{margin-top:clamp(20px,3vh,30px);max-width:26ch;
+    font-size:clamp(15px,4.1vw,17.5px);line-height:1.72}
+
+  /* il comando della voce: più grande, si preme col pollice */
+  body.scena .ascolta{margin-top:clamp(26px,4vh,40px);gap:14px}
+  body.scena .ascolta .cerchio{width:66px;height:66px}
+  body.scena .ascolta .dice b{font-size:15px}
+  body.scena .ascolta .dice span{font-size:13px}
+  body.scena #onda{width:min(440px,82vw);height:46px;margin-top:20px}
+
+  body.scena p.giu{bottom:20px;font-size:9.5px}
+  body.scena p.giu i{height:30px}
+
+  /* il nastro dei teatri: più compatto, scorre più piano */
+  body.scena .nastro{padding:15px 0}
+  body.scena .nastro span{font-size:12.5px;margin:0 20px}
+  body.scena .nastro div{animation-duration:62s}
+
+  /* i numeri a due per riga, grandi */
+  body.scena .conti{gap:30px 20px;padding:clamp(38px,6vh,56px) 0}
+  body.scena .conti .k{font-size:clamp(38px,11vw,52px)}
+  body.scena .conti .v{font-size:11px;letter-spacing:.12em}
+
+  /* IL MENU sul telefono: le voci riempiono lo schermo. Otto righe
+     grandi, il numero d'oro davanti, e il pannello scorre se serve —
+     meglio una voce sotto il bordo che otto voci piccole. */
+  body.scena .menu-pan{position:fixed;inset:0;height:100dvh;
+    justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:clamp(84px,12vh,110px) clamp(22px,6.4vw,38px) clamp(28px,4.5vh,40px)}
+  body.scena .menu-voci a{font-size:clamp(32px,9.6vw,46px);padding:clamp(9px,1.6vh,14px) 0;
+    gap:14px}
+  body.scena .menu-voci a::before{font-size:11px}
+  body.scena .menu-piede{margin-top:auto;padding-top:22px}
+}
+
+@media (max-width:420px){
+  body.scena .nome{font-size:clamp(46px,17vw,66px)}
+  body.scena .ascolta .dice b{font-size:14.5px}
+  body.scena #onda{height:40px}
+}
+
+
+/* Su uno schermo basso il blocco d'apertura e la riga dello "scorri" si
+   contendono gli stessi pixel: vince il blocco, e lo "scorri" si toglie. */
+/* Schermo di un portatile (la finestra utile è circa 750 px): il nome resta
+   grande e lo "scorri" resta al suo posto. Si stringe tutto il resto — gli
+   spazi, non il nome, che è la prima cosa che si guarda.
+   Conto: 88 sopra + 26 occhiello + 2 righe di nome a 140 (258) + 84 di frase
+   + 72 del comando + 58 di spettro + 58 sotto + 56 dello scorri = 700. */
+@media (max-height:860px){
+  body.scena .palco .dentro{padding:clamp(80px,11vh,104px) 0 clamp(74px,9vh,92px)}
+  body.scena .occhio-apre{margin-bottom:clamp(16px,2.4vh,26px)}
+  body.scena .sotto-nome{margin-top:clamp(14px,2vh,22px);font-size:15.5px;line-height:1.66;max-width:28ch}
+  body.scena .ascolta{margin-top:clamp(16px,2.4vh,26px)}
+  body.scena .ascolta .cerchio{width:56px;height:56px}
+  body.scena #onda{height:clamp(44px,5.6vh,58px);margin-top:14px}
+  body.scena p.giu{bottom:18px}
+}
+
+/* solo su uno schermo davvero basso lo "scorri" si toglie */
+@media (max-height:660px){
+  body.scena p.giu{display:none}
+  body.scena .palco .dentro{padding:clamp(72px,10vh,92px) 0 clamp(36px,5vh,52px)}
+}
+
+
+/* ── Il banner del consenso ───────────────────────────────────────────
+   Era la cosa peggiore del sito: i pulsanti grigi su fondo scuro, quasi
+   invisibili. Sono la prima cosa che tutti vedono, e vanno premuti. */
+body.scena .consenso,body.scena .cookie-banner,body.scena [class*="consenso"]{
+  background:var(--sfondo2);border-top:1px solid var(--bordo)}
+body.scena .consenso button,body.scena .cookie-banner button,
+body.scena [class*="consenso"] button{
+  border-radius:999px;padding:11px 24px;font-weight:600;letter-spacing:.03em;
+  border:1px solid var(--bordo);background:transparent;color:var(--testo);
+  transition:background .3s,color .3s,border-color .3s;cursor:pointer}
+body.scena .consenso button:first-of-type,
+body.scena [class*="consenso"] button:first-of-type{
+  background:var(--testo);color:var(--sfondo);border-color:var(--testo)}
+body.scena .consenso button:hover,body.scena [class*="consenso"] button:hover{
+  background:var(--oro);border-color:var(--oro);color:var(--su-oro)}
+body.scena .consenso a,body.scena [class*="consenso"] a{color:var(--oro)}
+
+/* il ritratto: niente striscia chiara a destra, e la faccia intera */
+body.scena .chi figure{background:transparent;overflow:hidden}
+body.scena .chi figure img{object-position:50% 18%}
+
+
+
+
+
+
+/* La voce sotto il riquadro si accende: solo il colore, niente filetto —
+   il riquadro dice gia' dove sei, e due segni insieme fanno rumore.
+   Comanda il riquadro: si accende la voce che sta dentro, e nessun'altra. */
+body.scena .menu-voci a{transition:color .25s ease}
+body.scena .menu-voci a{color:var(--testo)!important;font-style:normal!important}
+body.scena .menu-voci a.dentro-box{color:var(--oro)!important}
+body.scena .menu-voci a.dentro-box::before{opacity:1}
+
+
+/* ── Il riquadro che segna la voce ───────────────────────────────────
+   Si posa sulla voce che tocchi e ci resta. Sta DIETRO il testo.
+   ⚠️ Qui NON si tocca né touch-action né overflow né overscroll: quelle
+   regole, messe per fermare il rimbalzo, bloccavano lo scorrimento della
+   pagina e si prendevano i tocchi destinati al pulsante della voce. */
+body.scena .menu-voci{position:relative}
+body.scena .menu-cursore{
+  position:absolute;left:-10px;right:-10px;top:0;height:0;
+  border:1px solid color-mix(in srgb,var(--oro) 70%,transparent);
+  border-radius:6px;
+  background:color-mix(in srgb,var(--oro) 7%,transparent);
+  box-shadow:0 0 22px color-mix(in srgb,var(--oro) 14%,transparent);
+  opacity:0;pointer-events:none;z-index:0;
+  transition:transform .4s cubic-bezier(.19,1,.22,1),
+             height .4s cubic-bezier(.19,1,.22,1),
+             opacity .3s ease}
+body.scena .menu-cursore.viva{opacity:1}
+body.scena .menu-voci a{position:relative;z-index:1}
+body.scena .menu-voci a:focus{outline:none}
+body.scena .menu-voci a:focus-visible{outline:none}
+
+/* LE PAGINE INTERNE TENGONO LA BARRA COM'ERA PRIMA
+   Sulla home .scena .topbar e' in posizione assoluta, e va bene: sotto c'e'
+   la fotografia grande e la barra ci galleggia sopra. Sulle pagine interne
+   non c'e' nessuna fotografia, quindi il contenuto partiva da zero e finiva
+   nascosto dietro la barra. Qui torna 'sticky', come nella versione che
+   funzionava: occupa il suo spazio e il contenuto comincia sotto. */
+body.scena.pagina-interna .topbar{position:sticky;top:0;
+  background:var(--sfondo);border-bottom:1px solid var(--filo)}
+body.scena.pagina-interna .topbar.posata{position:sticky}
+
+/* L'INVITO AL MAPPAMONDO, DENTRO LA GALLERIA
+   Un riquadro solo, che si accende al passaggio: le fotografie stanno
+   sotto, questo e' un'altra strada per arrivarci. */
+body.scena .globo-invito{display:block;text-decoration:none;color:inherit;
+  border:1px solid var(--filo);background:var(--sfondo2);
+  padding:clamp(20px,3vw,30px) clamp(20px,3vw,32px);transition:border-color .2s ease}
+body.scena .globo-invito:hover,body.scena .globo-invito:focus-visible{border-color:var(--oro)}
+body.scena .globo-invito-tit{display:block;font-family:var(--display);font-weight:400;
+  font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin-bottom:9px}
+body.scena .globo-invito-testo{display:block;color:var(--testo3);font-size:14.5px;
+  line-height:1.65;max-width:62ch}
+body.scena .globo-invito-vai{display:block;margin-top:14px;color:var(--oro);
+  font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════════════════════
+   IL DISCO — i tre brani incisi da Massimo.
+   C'erano dal 15 novembre, la veste nuova li aveva lasciati fuori.
+   Si ascoltano per intero: chi arriva qui vuole sentire la voce, non
+   leggerne la descrizione.
+   ══════════════════════════════════════════════════════════════════ */
+/* ⚠️ solo sopra e sotto: 'padding' per intero cancellava anche i
+   margini laterali che .in da' alla sezione, e sul telefono testo e
+   copertina finivano attaccati al bordo dello schermo. */
+body.scena .disco{padding-top:clamp(52px,8vh,88px);padding-bottom:clamp(44px,7vh,76px)}
+body.scena .disco-tit{font-family:var(--display);font-weight:400;
+  font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:12px 0 0}
+
+/* Tre colonne: la copertina con due righe sotto, i brani, e di lato
+   l'elenco delle altre incisioni. Prima scendevano una sotto l'altra e
+   la sezione diventava un papiro. */
+body.scena .disco-dentro{display:grid;grid-template-columns:1fr;
+  gap:clamp(26px,3vw,40px);margin-top:clamp(24px,3.5vh,36px);align-items:start}
+@media(min-width:800px){
+  body.scena .disco-dentro{grid-template-columns:minmax(190px,250px) minmax(0,1fr)}
+  body.scena .disco-dx{grid-column:1 / -1}
+}
+@media(min-width:1180px){
+  body.scena .disco-dentro{grid-template-columns:minmax(190px,240px) minmax(0,1.15fr) minmax(0,.95fr)}
+  body.scena .disco-dx{grid-column:auto}
+}
+body.scena .disco-copertina{width:100%;max-width:240px;height:auto;border:1px solid var(--filo)}
+body.scena .disco-testo{color:var(--testo3);font-size:13.5px;line-height:1.7;
+  max-width:40ch;margin:16px 0 0}
+/* Il collegamento a Spotify e' figlio della griglia, non della prima
+   colonna: sul telefono le colonne si impilano e cosi' finisce dopo i
+   tre brani, dove uno ci arriva dopo aver ascoltato. Sul computer
+   torna sotto la copertina, a sinistra. */
+body.scena .disco-vai{margin:16px 0 0}
+@media(min-width:800px){
+  body.scena .disco-vai{grid-column:1;grid-row:2;margin-top:-6px}
+}
+body.scena .disco-vai a{color:var(--oro);font:500 10.5px/1 var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:3px}
+body.scena .disco-vai a:hover{border-bottom-color:var(--oro)}
+
+/* un brano = una riga sola: cerchio, titolo, filo, tempo */
+body.scena .brani{list-style:none;margin:0;padding:0}
+body.scena .brano{border-top:1px solid var(--filo);padding:14px 0}
+body.scena .brano:first-child{border-top:0;padding-top:0}
+body.scena .brano-testa{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 9px}
+body.scena .brano-testa b{font-family:var(--display);font-weight:400;font-size:clamp(17px,2vw,21px)}
+body.scena .brano-testa span{color:var(--testo4);font-size:12px;letter-spacing:.02em}
+
+/* il lettore di sistema sparisce: lo rifà dischi.js, coi segni del sito */
+body.scena .brano audio{display:none}
+body.scena .suona{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}
+body.scena .suona-bot{width:40px;height:40px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+  background:transparent;border:1px solid color-mix(in srgb,var(--oro) 55%,transparent);
+  display:grid;place-items:center;transition:border-color .25s ease,background .25s ease,transform .25s ease}
+body.scena .suona-bot:hover{border-color:var(--oro);transform:scale(1.06)}
+body.scena .suona-tri{width:0;height:0;margin-left:3px;
+  border-left:10px solid var(--oro);border-top:6px solid transparent;border-bottom:6px solid transparent}
+body.scena .brano.suonando .suona-bot{background:color-mix(in srgb,var(--oro) 14%,transparent);border-color:var(--oro)}
+body.scena .brano.suonando .suona-tri{width:10px;height:12px;margin-left:0;border:0;
+  background:linear-gradient(to right,var(--oro) 0 3.5px,transparent 3.5px 6.5px,var(--oro) 6.5px 10px)}
+body.scena .suona-riga{flex:1 1 auto;min-width:60px;height:20px;display:flex;align-items:center;
+  cursor:pointer;position:relative}
+body.scena .suona-riga::before{content:"";position:absolute;left:0;right:0;height:1px;
+  background:color-mix(in srgb,var(--testo) 15%,transparent)}
+body.scena .suona-fatta{position:absolute;left:0;height:1px;width:0;background:var(--oro);
+  transition:width .12s linear}
+body.scena .suona-riga:hover .suona-fatta,body.scena .brano.suonando .suona-fatta{height:2px}
+body.scena .suona-tempo{flex:0 0 auto;font:400 11.5px/1 var(--sans);letter-spacing:.05em;
+  color:var(--testo4);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+/* le altre incisioni, di lato e in corpo minore */
+body.scena .incisioni-tit{font:500 10.5px/1 var(--sans);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--testo4);margin:0 0 4px}
+body.scena .incisioni{list-style:none;margin:0;padding:0}
+body.scena .incisioni li{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;
+  padding:9px 0;border-top:1px solid var(--filo);font-size:12.5px;line-height:1.6;color:var(--testo3)}
+body.scena .incisioni li:first-child{border-top:0;padding-top:0}
+body.scena .incisioni li b{font:500 11px/1.55 var(--sans);letter-spacing:.09em;color:var(--oro)}
+body.scena .incisioni li em{font-style:italic;color:var(--testo2)}
+body.scena .incisioni li a{color:var(--testo2);border-bottom:1px solid var(--filo)}
+body.scena .incisioni li a:hover{border-bottom-color:var(--oro);color:var(--testo)}
+
+/* La colonna delle incisioni era alta il triplo delle altre due e la
+   sezione restava sbilanciata. Da 1180px in su si chiude all'altezza
+   delle altre e scorre per conto suo, con una dissolvenza in fondo che
+   dice che sotto continua. Sul telefono resta libera: lì le colonne
+   sono impilate e un riquadro che scorre dentro una pagina che scorre
+   è una trappola per il dito. */
+@media(min-width:1180px){
+  body.scena .disco-dx{position:relative}
+  body.scena .disco-dx .incisioni{
+    max-height:clamp(360px,52vh,560px);overflow-y:auto;padding-right:14px;
+    scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--oro) 50%,transparent) transparent;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 46px),transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 46px),transparent 100%)}
+  body.scena .disco-dx .incisioni::-webkit-scrollbar{width:3px}
+  body.scena .disco-dx .incisioni::-webkit-scrollbar-track{background:transparent}
+  body.scena .disco-dx .incisioni::-webkit-scrollbar-thumb{
+    background:color-mix(in srgb,var(--oro) 45%,transparent)}
+  body.scena .disco-dx .incisioni:hover::-webkit-scrollbar-thumb{
+    background:color-mix(in srgb,var(--oro) 75%,transparent)}
+  /* l'ultima voce non deve restare mangiata dalla dissolvenza */
+  body.scena .disco-dx .incisioni li:last-child{padding-bottom:40px}
+}
+body.scena .disco-vai{margin:clamp(22px,3vh,30px) 0 0}
+body.scena .disco-vai a{color:var(--oro);font:500 11px/1 var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:3px}
+body.scena .disco-vai a:hover{border-bottom-color:var(--oro)}
+
+/* ══════════════════════════════════════════════════════════════════
+   ALTROVE — la fascia dei social
+   Sei icone grigie in fila non dicono niente. Qui ogni voce porta il
+   nome e l'indirizzo vero: si legge come un elenco, non come una
+   pulsantiera, e chi guarda sa dove sta andando prima di cliccare.
+   Le celle sono separate da un filo, come le colonne di un programma.
+   ══════════════════════════════════════════════════════════════════ */
+body.scena .social-lunga{padding:clamp(48px,7vh,86px) 0;
+  border-top:1px solid var(--filo);border-bottom:1px solid var(--filo)}
+/* Niente titolo: le sei colonne dicono gia' tutto, e una riga sopra che
+   annuncia «dove seguirlo» ripeteva a parole quello che si vede. */
+body.scena .social-testa{margin-bottom:clamp(16px,2.2vh,24px)}
+
+body.scena .social-fila{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border-top:1px solid var(--filo)}
+@media(min-width:640px){body.scena .social-fila{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1020px){body.scena .social-fila{grid-template-columns:repeat(6,minmax(0,1fr));border-top:0}}
+
+body.scena .social-fila li{border-bottom:1px solid var(--filo)}
+body.scena .social-fila li+li{border-left:1px solid var(--filo)}
+@media(max-width:639px){body.scena .social-fila li:nth-child(odd)+li{border-left:1px solid var(--filo)}
+  body.scena .social-fila li:nth-child(odd){border-left:0}}
+@media(min-width:640px) and (max-width:1019px){
+  body.scena .social-fila li:nth-child(3n+1){border-left:0}}
+@media(min-width:1020px){body.scena .social-fila li{border-bottom:0;
+  border-top:1px solid var(--filo)}}
+
+body.scena .social-fila a{display:flex;flex-direction:column;align-items:flex-start;
+  gap:11px;padding:clamp(20px,2.6vw,28px) clamp(14px,1.8vw,22px);
+  color:var(--testo2);transition:background .3s ease,color .3s ease}
+body.scena .social-fila a:hover,body.scena .social-fila a:focus-visible{
+  background:color-mix(in srgb,var(--oro) 7%,transparent);color:var(--testo)}
+body.scena .social-segno{display:block;color:var(--testo3);transition:color .3s ease,transform .3s ease}
+body.scena .social-fila a:hover .social-segno{color:var(--oro);transform:translateY(-2px)}
+body.scena .social-segno svg{width:22px;height:22px;fill:currentColor;display:block}
+body.scena .social-nome{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+body.scena .social-mano{font:400 12px/1.4 var(--sans);color:var(--testo4);
+  word-break:break-word;transition:color .3s ease}
+body.scena .social-fila a:hover .social-mano{color:var(--testo3)}
+
+/* IL PIE' DI PAGINA — i collegamenti su due colonne
+   Nove voci in fila facevano una colonna alta il doppio delle altre, e
+   a destra restava un vuoto largo mezzo schermo. Su due colonne il
+   piede torna basso e il peso si distribuisce. */
+@media(min-width:900px){
+  body.scena .pie-menu{columns:2;column-gap:clamp(24px,3vw,46px)}
+  body.scena .pie-menu li{break-inside:avoid}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   IL PIE' DI PAGINA SUL TELEFONO — un colophon, non tre colonne
+   impilate. Blocchi separati da un filo, ognuno con la sua etichetta:
+   chi e', come scrivergli, il sito, altrove. I collegamenti vanno a
+   capo come un testo invece di stare in due colonne mezze vuote, e i
+   social spariscono perche' la fascia ALTROVE li ha gia' dati.
+   ══════════════════════════════════════════════════════════════════ */
+@media(max-width:719px){
+  body.scena footer .pie{gap:0}
+  body.scena footer .pie-primo,
+  body.scena footer .pie-col{padding:clamp(22px,4vh,30px) 0;
+    border-top:1px solid var(--filo)}
+  body.scena footer .pie-primo{border-top:0;padding-top:0}
+
+  body.scena footer .pie-nome{margin-bottom:10px}
+  body.scena footer .pie-prof{max-width:34ch;margin:0}
+  body.scena footer .pie-mail{display:inline-block;margin-top:18px;font-size:16px}
+  body.scena footer .pie-mail-eti{display:block;margin-top:6px}
+
+  /* i collegamenti scorrono come un testo, separati da un punto */
+  body.scena footer .pie-menu{columns:1;display:flex;flex-wrap:wrap;
+    gap:0 4px;margin-top:4px}
+  body.scena footer .pie-menu li{display:inline;font-size:14.5px}
+  body.scena footer .pie-menu li:not(:last-child)::after{
+    content:"·";color:var(--testo4);margin:0 7px 0 5px}
+  body.scena footer .pie-menu a{display:inline;padding:3px 0}
+
+  /* Le icone restano anche qui. Le avevo tolte perche' la fascia ALTROVE
+     le da' poco sopra, ma in fondo alla pagina uno le cerca: e se le
+     cerca, devono esserci. (Massimo, 19 novembre 2026) */
+}
+
+/* ── pie-equilibrio ─────────────────────────────────────────────────
+   Sul computer la colonna dei collegamenti era la piu' stretta ma
+   quella con piu' roba, e in basso a destra restava un buco. Qui le
+   tre colonne si riequilibrano e il piede si alza da terra. */
+@media(min-width:720px){
+  body.scena footer .pie{grid-template-columns:1.05fr 1fr .95fr;
+    gap:clamp(28px,4vw,60px)}
+}
+/* Sul telefono, dopo aver tolto le icone, sotto «Operabase» restava
+   una spanna di vuoto prima del filo di chiusura. */
+@media(max-width:719px){
+  body.scena footer .pie-col:last-child{padding-bottom:6px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   IG-RIVISTA — la griglia di Instagram con il ritmo di una pagina
+   Otto riquadri uguali fanno un muro: l'occhio non sa dove posarsi.
+   Qui una fotografia comanda, due stanno in piedi accanto a lei, una
+   si corica, e le altre chiudono in basso. Il filo fra l'una e l'altra
+   si allarga: non e' un mosaico, e' una pagina stampata.
+   ══════════════════════════════════════════════════════════════════ */
+@media(min-width:900px){
+  body.scena .ig-griglia{grid-template-columns:repeat(4,1fr);gap:clamp(8px,0.9vw,14px)}
+  /* Le proporzioni comandano, non le righe: una cella che occupa due
+     colonne resta quadrata e quindi alta quanto due righe; una che si
+     corica e' larga il doppio dell'altezza. Cosi' il mosaico si chiude
+     da solo invece di stirarsi. */
+  /* Il ritmo "una grande e le altre intorno" non chiude: con otto celle
+     in quattro colonne, una che ne occupa quattro lascia buchi in fondo.
+     Massimo: «questo succede con Instagram a pie' pagina». Otto quadrati
+     uguali, due righe piene, nessun vuoto. */
+}
+/* fra 680 e 900 un ritmo piu' semplice: la prima grande, le altre in fila */
+@media(min-width:680px) and (max-width:899px){
+  body.scena .ig-griglia{gap:clamp(6px,0.8vw,10px)}
+  /* niente cella grande: lascia un buco in fondo alla griglia */
+}
+/* sul telefono due colonne, ma la prima a tutta larghezza: anche li'
+   una fotografia apre, non otto francobolli tutti uguali */
+@media(max-width:679px){
+  body.scena .ig-griglia{gap:6px}
+  /* due colonne, quattro righe piene */
+}
+/* la didascalia non si stampa piu' su una sola: si legge su tutte,
+   passandoci sopra o toccandola */
+body.scena .ig-velo{padding:clamp(14px,1.6vw,22px)}
+
+/* Via il filetto d'oro sotto le fotografie: lo prendevano dalla regola
+   generale dei collegamenti, e ogni cella e' un collegamento. Otto righe
+   d'oro che tagliavano otto immagini. Una fotografia non si sottolinea. */
+body.scena a.ig-cella,body.scena a.ig-cella:hover{border-bottom:0}
+
+/* Questa regola faceva prendere all'ultima cella tutta la riga: serviva
+   quando la prima era grande e l'ultima restava spaiata. Tolta quella,
+   le otto celle fanno quattro righe piene da sole, e questa lasciava
+   invece un buco a meta' griglia. */
+
+/* La didascalia solo dove c'e' un mouse vero. Sul telefono il
+   «passaggio sopra» resta appiccicato dopo il tocco, e una fotografia
+   a caso restava con il testo stampato addosso: sembrava un errore. */
+@media(hover:none){
+  body.scena .ig-velo{display:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   L'APERTURA DELLA BIOGRAFIA
+   Prima: testo a sinistra, fotografia a destra, dentro i margini —
+   la stessa griglia di ogni altra sezione, e il ritratto valeva quanto
+   una figura qualsiasi. Ora e' una fascia sola a tutta pagina.
+
+   La fotografia tiene la sua forma vera, verticale, alta quanto la
+   fascia e attaccata al bordo destro: non viene ritagliata e non viene
+   ingrandita. Il fondo scuro continua a sinistra sotto il testo, e il
+   bordo sinistro dell'immagine sfuma per pochi punti — solo il bordo,
+   mai il viso: Massimo l'aveva chiesto due volte («nessun velo»,
+   «attenzione a non farla gigante»).
+   ══════════════════════════════════════════════════════════════════ */
+body.scena .bio-fascia{position:relative;overflow:hidden;isolation:isolate;
+  min-height:clamp(540px,80vh,880px);display:flex;align-items:center}
+/* Il fondo e' la fotografia stessa, sfocata e spenta: cosi' dietro al
+   testo c'e' l'immagine e non un campo marrone vuoto, e il viso
+   nitido puo' restare a destra della sua misura vera invece di essere
+   ingrandito per coprire tutta la fascia. */
+body.scena .bio-fascia-sfondo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+body.scena .bio-fascia-sfondo img{width:100%;height:100%;object-fit:cover;
+  object-position:50% 26%;transform:scale(1.22);
+  filter:blur(46px) saturate(.72) brightness(.46)}
+body.scena .bio-fascia::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to right,rgba(22,19,15,.86) 0,rgba(22,19,15,.6) 42%,rgba(22,19,15,.2) 72%,transparent 100%)}
+body.scena .bio-fascia-foto{position:absolute;top:0;right:0;bottom:0;left:auto;
+  aspect-ratio:1000/1500;margin:0;overflow:hidden}
+body.scena .bio-fascia-foto img{width:100%;height:100%;object-fit:cover;
+  object-position:50% 20%;display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%);
+  mask-image:linear-gradient(to right,transparent 0,#000 18%)}
+body.scena .bio-fascia-testo{max-width:min(640px,46vw);
+  padding:clamp(56px,9vh,110px) clamp(20px,3vw,40px) clamp(56px,9vh,110px) clamp(20px,5vw,72px)}
+@media(min-width:1320px){
+  body.scena .bio-fascia-testo{padding-left:calc((100vw - 1320px)/2 + 72px)}
+}
+/* La presentazione in corpo minore del solito: qui sta in colonna
+   stretta accanto al ritratto, e a 25px faceva righe di cinque parole.
+   (Massimo: «riduci questo testo» - la grandezza, non le parole) */
+body.scena .bio-fascia-testo .lede{font-size:clamp(17px,1.5vw,20px);line-height:1.58}
+body.scena .bio-fascia-cr{position:absolute;right:clamp(14px,2vw,26px);bottom:clamp(12px,2vh,20px);
+  margin:0;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(241,238,232,.5);text-shadow:0 1px 10px rgba(0,0,0,.85)}
+/* Sul telefono non c'e' spazio per due colonne: fotografia sopra,
+   testo sotto, come in ogni altra pagina. */
+/* ── SUL TELEFONO ──────────────────────────────────────────────────
+   Le due colonne non ci stanno, e messe una sopra l'altra - foto, poi
+   testo - la pagina diventava onesta e piatta. Massimo: «sul telefono
+   ti guardano piu' che dal Mac». Quindi li' ha una composizione sua:
+   la fotografia riempie lo schermo, il nome e le due righe stanno
+   DENTRO, in basso, con l'ombra che sale dal fondo. E' il taglio
+   delle copertine dei dischi, e sul telefono regge meglio che sul
+   Mac. Il credito finisce sotto il testo, sull'ombra, non sulla
+   camicia bianca dove spariva.
+
+   Solo in VERTICALE pero': girando il telefono l'altezza crolla a
+   400 punti, il ritaglio 2/3 mostrava una fessura con la sommita'
+   dei capelli e il testo usciva dall'ombra. In orizzontale torna la
+   composizione a due colonne, che a 900 punti di larghezza ci sta. */
+@media(max-width:860px) and (orientation:portrait){
+  body.scena .bio-fascia{display:block;position:relative;min-height:0;overflow:hidden}
+  body.scena .bio-fascia-sfondo{display:none}
+  /* La fotografia prende due terzi dello schermo: il viso e la mano
+     restano interi e non ci va niente sopra. */
+  body.scena .bio-fascia-foto{position:relative;inset:auto;width:100%;
+    aspect-ratio:auto;height:64svh;max-height:none;overflow:hidden}
+  body.scena .bio-fascia-foto img{width:100%;height:100%;object-fit:cover;
+    object-position:58% 12%;-webkit-mask-image:none;mask-image:none}
+  /* L'ombra sale dentro il terzo basso della fotografia: il testo che
+     comincia subito sotto non sembra incollato, sembra la continuazione
+     dell'immagine. Sta DENTRO la figura, se no il bordo della foto
+     resta un taglio netto in mezzo alla mano. */
+  body.scena .bio-fascia::after{display:none}
+  body.scena .bio-fascia-foto::after{content:"";position:absolute;inset:auto 0 0 0;
+    height:46%;pointer-events:none;
+    background:linear-gradient(to top,var(--sfondo) 0,rgba(22,19,15,.9) 32%,
+      rgba(22,19,15,.45) 66%,transparent 100%)}
+  body.scena .bio-fascia-testo{position:relative;z-index:1;max-width:none;
+    margin-top:-7svh;padding:0 clamp(20px,5vw,40px) clamp(34px,5vh,48px)}
+  body.scena .bio-fascia-testo .rule{margin-bottom:12px}
+  /* In fondo a tutto, sotto la presentazione. Sopra il nome era «in
+     quel posto brutto»: tagliava la composizione a meta'. */
+  body.scena .bio-fascia-cr{position:static;left:auto;right:auto;top:auto;bottom:auto;
+    margin:0 clamp(20px,5vw,40px) clamp(30px,4.5vh,44px);
+    color:var(--testo4);text-shadow:none}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   LA CRONOLOGIA DENTRO UNA FINESTRA
+   Trentadue anni in fila facevano una colonna che non finiva mai e
+   spingeva tutto il resto della biografia fuori dallo schermo. Qui si
+   chiude in una finestra che scorre per conto suo, con la stessa
+   dissolvenza in fondo delle incisioni: si capisce che sotto continua.
+   Sul telefono resta libera — un riquadro che scorre dentro una pagina
+   che scorre e' una trappola per il dito, come per le incisioni.
+   ══════════════════════════════════════════════════════════════════ */
+body.scena .timeline-vista{position:relative}
+@media(min-width:860px){
+  body.scena .timeline-vista .timeline{
+    max-height:clamp(420px,62vh,660px);overflow-y:auto;padding-right:18px;
+    scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--oro) 50%,transparent) transparent;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 54px),transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 54px),transparent 100%)}
+  body.scena .timeline-vista .timeline::-webkit-scrollbar{width:3px}
+  body.scena .timeline-vista .timeline::-webkit-scrollbar-track{background:transparent}
+  body.scena .timeline-vista .timeline::-webkit-scrollbar-thumb{
+    background:color-mix(in srgb,var(--oro) 45%,transparent)}
+  body.scena .timeline-vista .timeline:hover::-webkit-scrollbar-thumb{
+    background:color-mix(in srgb,var(--oro) 75%,transparent)}
+  /* l'ultima voce non deve restare mangiata dalla dissolvenza */
+  body.scena .timeline-vista .timeline li:last-child{padding-bottom:48px}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   LA BIOGRAFIA SULLA HOME — impaginazione scelta da Massimo il 23
+   novembre: la frase grande a sinistra, il racconto in colonna a
+   destra. Le due colonne non si toccano, e il titolo non deve
+   crescere oltre i 44 punti: "i caratteri sono enormi".
+   ══════════════════════════════════════════════════════════════════ */
+/* ── IL RACCONTO ────────────────────────────────────────────────── */
+/* 70 punti sotto invece di 124: sotto l'ultima riga restavano 142 punti
+   di vuoto. E il titolo a meta' altezza, perche' la colonna di sinistra
+   e' alta 180 e quella di destra 372: in cima lasciava un buco. */
+.rac{padding:clamp(66px,9vw,124px) 0 clamp(44px,5vw,70px)}
+.rac-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(26px,5vw,80px);align-items:center}
+.rac-apre{margin:14px 0 0;font:400 clamp(27px,3.4vw,44px)/1.18 var(--serif);
+  color:var(--testo);letter-spacing:-.01em;text-wrap:balance}
+.rac-corpo p{margin:0 0 18px;font:300 clamp(14.5px,1.25vw,16.5px)/1.75 var(--sans);
+  color:var(--testo2);max-width:62ch}
+.rac-vai{display:inline-block;margin-top:10px;color:var(--testo2);
+  font:400 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid color-mix(in srgb,var(--oro) 45%,transparent);padding-bottom:4px}
+.rac-vai:hover{color:var(--oro)}
+
+/* Sul telefono le due colonne non ci stanno: il racconto finiva in una
+   striscia da quattro parole per riga. Una colonna sola, titolo sopra. */
+@media(max-width:860px){
+  body.scena .rac{padding:clamp(44px,8vw,70px) 0}
+  body.scena .rac-in{grid-template-columns:1fr;gap:18px}
+  body.scena .rac-apre{font-size:clamp(23px,6.4vw,30px);line-height:1.2;margin-top:10px}
+  body.scena .rac-corpo p{font-size:15.5px;line-height:1.72;max-width:none}
+}
+
+/* Il collegamento alla biografia sta sotto il titolo, nella colonna di
+   sinistra: lì c'era molto vuoto e in fondo alla colonna destra si
+   perdeva. Massimo: «si, mettici full bio sotto». */
+body.scena .rac-in > div:first-child .rac-vai{margin-top:clamp(22px,3vw,34px)}
+
+/* Fra i numeri e la biografia non c'era niente: solo un vuoto grande,
+   e Massimo l'ha notato subito — «dove sta la linea divisoria?».
+   Il filo sta dentro la fascia di testo, non a tutto schermo, come le
+   altre separazioni del sito. */
+body.scena .rac{position:relative}
+body.scena .rac::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(1320px,calc(100% - 2*clamp(20px,5vw,72px)));height:1px;background:var(--filo)}
+
+/* Il fondo della biografia: Massimo lo trovava «molto pesante» tutto
+   dello stesso scuro. Una sfumatura calda che si apre in mezzo e torna
+   scura ai bordi, così la fascia respira senza staccarsi dal resto. */
+/* Gli estremi devono essere ESATTAMENTE il fondo della pagina (#1e1a15):
+   partendo da un tono diverso si vedeva un gradino sul filo. */
+body.scena .rac{background:linear-gradient(180deg,
+  #1e1a15 0%, #29221a 50%, #1e1a15 100%)}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   LA VOCE — le tre tracce sulla home
+   Niente copertina e niente data: il disco ha quasi quindici anni e
+   presentarlo come novita' diceva la cosa sbagliata. Restano i brani,
+   interi, e un credito sobrio: incisioni BMG.
+   ══════════════════════════════════════════════════════════════════ */
+/* ── TRE ARIE — il lettore a fascia da cinema ───────────────────────
+   ATTENZIONE AL NOME: la classe «suona» esiste gia' da mesi per il
+   vecchio lettore dei dischi — «body.scena .suona{display:flex}» — e
+   prendeva anche questo, spezzandolo in due colonne appena si premeva
+   play. Qui si chiama «in-ascolto». Non rinominarla.
+   Scelto da Massimo fra dieci montaggi. La fotografia riempie il 21:9 e
+   il lettore sta dentro, in basso, come un sottotitolo: cosi' lo spazio
+   dove crescono le barre e' occupato dalla scena e non resta un buco
+   nero quando il brano e' fermo. Era il difetto di tutti gli altri.
+   ─────────────────────────────────────────────────────────────────── */
+/* il fondo della sezione era quasi nero (#141109) mentre il sito e'
+   marrone caldo: ora e' lo stesso tono delle altre pagine */
+.voce{position:relative;background:var(--sfondo);padding:clamp(60px,8vw,110px) 0 clamp(48px,6vw,80px);
+  border-top:1px solid var(--filo);border-bottom:1px solid var(--filo)}
+.voce-testa{margin-bottom:clamp(28px,3.6vw,46px)}
+.voce-testa h2{margin:14px 0 0;font:400 clamp(30px,4.6vw,56px)/1.02 var(--serif);
+  letter-spacing:-.01em;color:var(--testo)}
+.voce-nota{margin:12px 0 0;font:300 13.5px/1.6 var(--sans);color:var(--testo4);max-width:46ch}
+
+.lettore{border:1px solid var(--filo);background:var(--sfondo2)}
+/* max-width: senza, il rapporto 21/9 messo insieme a min-height ALLARGA la
+   fascia per tenere la proporzione (sul telefono 424pt invece di 385) e la
+   fotografia sbordava dalla scheda e dallo schermo. Massimo, 26 nov 2026:
+   «e' fatto apposta che la foto trasborda?». No. */
+.lt-scena{position:relative;aspect-ratio:21/9;min-height:clamp(240px,30vw,380px);
+  max-width:100%;
+  display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.lt-sfondo{position:absolute;inset:0;z-index:-2}
+.lt-sfondo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+  opacity:.72;transition:opacity .8s ease}
+.lettore.in-ascolto .lt-sfondo img{opacity:.88}
+/* l'ombra che sale: il testo si legge e le barre hanno un fondo */
+.lt-scena::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(30,26,21,.94) 3%,rgba(30,26,21,.6) 26%,
+    rgba(30,26,21,.18) 56%,transparent 80%)}
+.lt-dentro{position:relative;width:100%;padding:clamp(18px,2.6vw,30px) clamp(20px,3vw,34px)}
+
+/* le barre stanno SOPRA il nome: crescono dall'alto dell'ombra */
+.lt-onda{display:block;width:min(620px,100%);height:clamp(40px,5vw,62px);
+  margin:0 0 clamp(10px,1.4vw,16px);opacity:0;transition:opacity .5s}
+.lettore.in-ascolto .lt-onda{opacity:1}
+
+.lt-testa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:0 clamp(14px,2vw,22px)}
+.lt-via{background:none;border:0;padding:0;cursor:pointer;color:inherit;flex:0 0 auto}
+.lt-via .cerchio{position:relative;display:grid;place-items:center;
+  width:clamp(50px,5.4vw,62px);height:clamp(50px,5.4vw,62px);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--oro) 55%,transparent);
+  transition:border-color .4s,transform .4s}
+.lt-via .cerchio::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--oro) 35%,transparent);
+  animation:onda 2.6s ease-out infinite}
+.lettore.in-ascolto .lt-via .cerchio::before{animation:none;opacity:0}
+.lt-via:hover .cerchio{border-color:var(--oro);transform:scale(1.05)}
+.lt-via .tri{width:0;height:0;margin-left:4px;border-left:12px solid var(--oro);
+  border-top:8px solid transparent;border-bottom:8px solid transparent}
+.lt-via .cerchio.pausa .tri{width:11px;height:13px;margin:0;border:0;
+  background:linear-gradient(to right,var(--oro) 0 4px,transparent 4px 7px,var(--oro) 7px 11px)}
+.lt-ora-t{margin:0;font:400 clamp(19px,2.3vw,28px)/1.15 var(--serif);color:var(--testo);
+  letter-spacing:-.005em;text-wrap:balance}
+.lt-ora-m{margin:5px 0 0;font:300 12.5px/1.4 var(--sans);color:var(--testo3);font-style:italic}
+.lt-tempo{font:300 12px/1 var(--sans);color:var(--testo3);font-variant-numeric:tabular-nums;
+  display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.lt-sep{opacity:.5}
+
+.lt-riga{position:relative;height:2px;margin:clamp(14px,1.8vw,20px) 0 0;border-radius:2px;
+  background:color-mix(in srgb,var(--testo) 18%,transparent);cursor:pointer}
+.lt-fatta{position:absolute;left:0;top:0;height:2px;width:0;background:var(--oro);
+  border-radius:2px;box-shadow:0 0 12px 1px color-mix(in srgb,var(--oro) 45%,transparent)}
+.lt-fatta::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;
+  margin-top:-4px;border-radius:50%;background:var(--oro);opacity:0;transition:opacity .3s}
+.lettore.in-ascolto .lt-fatta::after{opacity:1}
+.lt-riga:focus-visible{outline:2px solid var(--oro);outline-offset:6px}
+
+.lt-scaletta{list-style:none;margin:0;padding:0}
+.lt-scaletta li{position:relative;border-top:1px solid var(--filo)}
+.lt-scaletta button{display:grid;grid-template-columns:clamp(42px,4vw,58px) 1fr auto auto;
+  align-items:baseline;gap:0 clamp(12px,1.6vw,22px);width:100%;background:none;border:0;
+  cursor:pointer;color:inherit;text-align:left;font-family:inherit;
+  padding:clamp(13px,1.6vw,17px) clamp(20px,3vw,34px)}
+.lt-scaletta button:hover{background:rgba(255,255,255,.03)}
+.lt-n{font:400 10.5px/1 var(--sans);letter-spacing:.2em;color:var(--testo4);
+  font-variant-numeric:tabular-nums}
+.lt-t{font:400 clamp(15px,1.6vw,18px)/1.3 var(--serif);color:var(--testo2);min-width:0}
+.lt-o{font:300 11.5px/1.3 var(--sans);color:var(--testo4);font-style:italic;white-space:nowrap}
+.lt-d{font:300 11.5px/1.3 var(--sans);color:var(--testo4);font-variant-numeric:tabular-nums}
+.lt-br.attivo .lt-t{color:var(--testo)}
+.lt-br.attivo .lt-n{color:var(--oro)}
+.lt-br.attivo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--oro)}
+
+.voce-piede{display:flex;flex-wrap:wrap;gap:16px clamp(22px,4vw,56px);align-items:center;
+  margin-top:clamp(26px,3.4vw,44px)}
+.voce-piede>p{margin:0;flex:1 1 360px;max-width:62ch;
+  font:300 13px/1.65 var(--sans);color:var(--testo4)}
+.voce-spot{margin:0}
+.voce-spot a{color:var(--testo2);font:400 11px/1 var(--sans);letter-spacing:.18em;
+  text-transform:uppercase;border-bottom:1px solid color-mix(in srgb,var(--oro) 45%,transparent);
+  padding-bottom:4px;white-space:nowrap}
+.voce-spot a:hover{color:var(--oro)}
+
+@media(max-width:760px){
+  .voce-onda{width:100%;margin-left:0}
+  .voce-r .dice b{font-size:16.5px}
+}
+
+/* L'onda vera del brano, sotto il titolo. Si riempie d'oro mentre suona. */
+.voce-spot{margin:0}
+.voce-spot a{color:var(--testo2);font:400 11px/1 var(--sans);letter-spacing:.18em;
+  text-transform:uppercase;border-bottom:1px solid color-mix(in srgb,var(--oro) 45%,transparent);
+  padding-bottom:4px;white-space:nowrap}
+.voce-spot a:hover{color:var(--oro)}
+.voce-altre{margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--filo);
+  padding-top:clamp(24px,3vw,36px)}
+
+
+
+/* Il cerchio dell'apertura vive solo dentro .ascolta: qui serve uguale,
+   quindi le stesse regole legate al tasto del lettore. */
+.lt-via .cerchio{position:relative;display:grid;place-items:center;
+  width:clamp(54px,6vw,70px);height:clamp(54px,6vw,70px);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--oro) 50%,transparent);
+  transition:border-color .4s,transform .4s}
+.lt-via .cerchio::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--oro) 35%,transparent);
+  animation:onda 2.6s ease-out infinite}
+.lettore.in-ascolto .lt-via .cerchio::before{animation:none;opacity:0}
+.lt-via .tri{width:0;height:0;margin-left:4px;border-left:13px solid var(--oro);
+  border-top:8px solid transparent;border-bottom:8px solid transparent}
+
+/* il triangolo diventa due barrette quando suona, come in apertura */
+.lt-via .cerchio.pausa .tri{width:11px;height:13px;margin:0;border:0;
+  background:linear-gradient(to right,var(--oro) 0 4px,transparent 4px 7px,var(--oro) 7px 11px)}
+.lt-via:hover .cerchio{border-color:var(--oro);transform:scale(1.05)}
+
+/* Sul telefono il 21:9 diventa una fessura alta cento punti e delle scene
+   resta solo il fondale. Qui la fascia e' quasi quadrata, cosi' le figure
+   ci stanno. Massimo, dall'iPhone: «la foto del Don Carlo non si
+   visualizza correttamente». */
+@media(max-width:760px){
+  .lt-scena{aspect-ratio:4/3;min-height:clamp(300px,74vw,420px)}
+  .lt-ora-t{font-size:clamp(18px,5.4vw,24px)}
+  .lt-onda{height:clamp(34px,9vw,46px)}
+  .lt-scaletta button{grid-template-columns:34px 1fr auto;row-gap:2px}
+  .lt-o{grid-column:2;white-space:normal}
+  .lt-d{grid-row:1;grid-column:3}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   L'APERTURA DELLA BIOGRAFIA E' LA GHIERA
+   Idea sua, 24 novembre 2026: «dovrebbe essere il globo ad aprire?».
+   La fotografia in apertura distraeva dalla biografia; la ghiera dice
+   subito di cosa parla la pagina. Non c'e' piu' una fascia separata:
+   nome e presentazione sono il primo blocco del racconto, a sinistra,
+   e la ghiera e' gia' li' accanto dal primo sguardo.
+   ══════════════════════════════════════════════════════════════════ */
+/* l'aria che il racconto aveva in cima (::before, 34vh) serviva perche'
+   il primo anno potesse arrivare in mezzo alla finestra: ora quel posto
+   lo prende l'apertura, e l'aria passa sotto di lei. */
+body.scena .filo-racconti::before{content:none}
+body.scena .filo-apertura{padding:clamp(8px,3vh,26px) 0 clamp(26px,5vh,48px);
+  border-bottom:1px solid var(--filo);margin-bottom:30vh}
+body.scena .filo-apertura .rule{margin-bottom:18px}
+body.scena .filo-apertura h1{font-size:clamp(40px,5.2vw,72px);line-height:1}
+body.scena .filo-apertura .lede{font-size:clamp(17px,1.5vw,20px);line-height:1.58;
+  color:var(--testo2);max-width:34em}

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><body><pre id="o">…</pre><script>
+const pagine=["index","repertoire","biography","gallery","press","theatres","calendar","teaching","posters","contact"];
+(async()=>{
+ const righe=[];
+ for(const p of pagine){
+   const f=document.createElement('iframe');
+   f.style.cssText='width:1200px;height:800px;position:absolute;left:-9999px';
+   f.src='/'+p+'.html'; document.body.appendChild(f);
+   await new Promise(r=>{f.onload=r; setTimeout(r,3000)});
+   try{
+     const d=f.contentDocument;
+     const e=d.querySelector('.pie h3, footer h3');
+     if(!e){ righe.push(p.padEnd(12)+'— nessun titolo nel piede'); }
+     else{ const s=f.contentWindow.getComputedStyle(e);
+       righe.push(p.padEnd(12)+s.fontFamily.split(',')[0].replace(/["']/g,'').padEnd(22)+s.fontSize.padEnd(8)+s.fontWeight+'  '+s.letterSpacing); }
+   }catch(err){ righe.push(p.padEnd(12)+'ERR '+err.message); }
+   f.remove();
+ }
+ document.getElementById('o').textContent=righe.join('\n');
+ document.title='FATTO';
+})();
+</script></body>
