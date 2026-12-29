@@ -30,3 +30,8 @@ ISTRUZIONI-INSTAGRAM.md
 # NON vanno online.
 archivio-teatri/
 *.bak
+
+# appunti di lavoro: non vanno mai online
+*.md
+!LEGGIMI.md
+__sonda.html
