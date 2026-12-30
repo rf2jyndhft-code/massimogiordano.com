@@ -130,13 +130,15 @@ html.moto .entra.dentro{opacity:1;transform:none}
 @keyframes scorre{to{transform:translateX(-50%)}}
 
 /* --- i numeri che salgono ------------------------------------------- */
-.conti{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,4vw,48px);
+.conti{display:grid;grid-template-columns:repeat(2,1fr);gap:0;
   /* stesso respiro sopra e sotto: i numeri devono stare in mezzo fra la
      riga dei teatri e il filo della biografia, non appoggiati in alto */
   padding:clamp(40px,5vw,64px) 0}
 @media(min-width:860px){.conti{grid-template-columns:repeat(4,1fr)}}
-.conti div{text-align:center}
-.conti div+div{border-left:1px solid var(--filo)}
+/* niente gap fra le colonne: lo spazio sta DENTRO ogni casella, cosi'
+   la barretta cade esattamente a meta' e la scritta resta centrata. */
+.conti>div{text-align:center;min-width:0;padding:0 clamp(10px,2vw,26px)}
+.conti>div+div{border-left:1px solid var(--filo)}
 .conti .k{font:400 clamp(30px,3.4vw,46px)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--testo)}
 .conti .v{margin-top:12px;font:300 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .conti .v{color:var(--testo3)}
@@ -565,9 +567,9 @@ html.menu-aperto,html.menu-aperto body{overflow:hidden}
   body.scena .nastro div{animation-duration:62s}
 
   /* i numeri a due per riga, grandi */
-  body.scena .conti{gap:30px 20px;padding:clamp(38px,6vh,56px) 0}
+  body.scena .conti{gap:30px 0;padding:clamp(38px,6vh,56px) 0}
   body.scena .conti .k{font-size:clamp(28px,7.5vw,36px)}
-  body.scena .conti div:nth-child(3){border-left:none}
+  body.scena .conti>div:nth-child(3){border-left:none}
   body.scena .conti .v{font-size:10px;letter-spacing:.12em}
 
   /* IL MENU sul telefono: le voci riempiono lo schermo. Otto righe
