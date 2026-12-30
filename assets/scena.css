@@ -1079,12 +1079,12 @@ body.scena .timeline-vista{position:relative}
   gap:clamp(26px,5vw,80px);align-items:center}
 .rac-apre{margin:14px 0 0;font:400 clamp(28px,3.6vw,46px)/1.18 var(--serif);
   color:var(--testo);letter-spacing:-.01em;text-wrap:balance}
-/* Massimo, 30 dicembre: «oltre la voce oltre la scena deve stare sulla
-   stessa riga». Da 860 in su la colonna e' meta' schermo e il titolo si
-   spezzava: qui va su una riga sola e la misura si adatta alla colonna. */
-@media(min-width:860px){
-  .rac-apre{white-space:nowrap;font-size:min(46px,3.05vw)}
-}
+/* 30 dicembre, ore 7.50: il nowrap e' stato tolto. Sulla pagina inglese
+   «Beyond the Voice. Beyond the Stage.» e' piu' lungo dell'italiano e
+   sfondava la colonna, finendo sopra il testo della biografia. Una riga
+   sola e la stessa misura degli altri titoli non stanno insieme in meta'
+   colonna: la riga sola si puo' fare solo rimpicciolendo questo titolo,
+   e va deciso con Massimo. */
 .rac-corpo p{margin:0 0 18px;font:300 clamp(14.5px,1.25vw,16.5px)/1.75 var(--sans);
   color:var(--testo2);max-width:62ch}
 .rac-vai{display:inline-block;margin-top:10px;color:var(--testo2);
