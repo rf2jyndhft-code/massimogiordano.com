@@ -23,6 +23,14 @@ Disallow: /api/
 
 Sitemap: https://www.massimogiordano.com/sitemap.xml
 
+# 2 gennaio 2027 — le immagini. Il sito ne ha 858 con la didascalia gia'
+# scritta (opera, ruolo, teatro, anno, citta'), ma i motori non ne vedevano
+# quasi nessuna: la galleria e la pagina dei teatri le tengono in elenchi
+# dentro la pagina, che un robot legge come testo e non come fotografie.
+# Questa seconda sitemap le dichiara. E' un file SEPARATO: sitemap.xml non
+# e' stata toccata (impronta 47de779a, identica a prima).
+Sitemap: https://www.massimogiordano.com/sitemap-immagini.xml
+
 # Le prove vivono sul Mac e sul ramo di lavoro, non qui.
 # /v2/ e /anteprima/ cancellate il 19 novembre 2026, /prove/ il 20:
 # erano copie del sito senza canonical, e Google le contava come
